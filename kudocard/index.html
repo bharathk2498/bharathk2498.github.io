@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0820">
+<meta name="apple-mobile-web-app-title" content="KudoCard"><meta name="format-detection" content="telephone=no">
+<meta name="description" content="KudoCard: premium NFC + QR cards that turn happy customers into 5-star Google reviews and followers. Works on iPhone and Android, no app needed.">
+<title>KudoCard · One tap. Five stars.</title>
+<style>
+:root{--bg:#0b0820;--ink:#f4f2ff;--muted:#a7a3c2;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.06);--brand:#7c5cff;--brand2:#ff7a59;--mint:#3ddcb1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:620px;height:620px;background:#5b3df5;top:-180px;left:-120px}
+.aurora i:nth-child(2){width:520px;height:520px;background:#ff7a59;top:10%;right:-160px;animation-delay:-6s;opacity:.35}
+.aurora i:nth-child(3){width:480px;height:480px;background:#1fb6ff;bottom:-200px;left:30%;animation-delay:-12s;opacity:.3}
+@keyframes float{to{transform:translate(80px,60px) scale(1.15)}}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);opacity:.5}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(11,8,32,.55);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:900;font-size:23px;letter-spacing:-.6px;display:flex;align-items:center;gap:9px}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,#7c5cff,#ff7a59,#3ddcb1,#7c5cff);display:grid;place-items:center;box-shadow:0 0 24px rgba(124,92,255,.6)}
+.logo .mark:after{content:"";width:12px;height:12px;border-radius:50%;border:2.5px solid #fff;border-left-color:transparent;transform:rotate(45deg)}
+.logo span{background:linear-gradient(90deg,#b9a8ff,#ff9f85);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;align-items:center;gap:26px;font-weight:500;color:var(--muted)}nav a:hover{color:#fff}
+.pillbtn{color:#fff!important;background:linear-gradient(90deg,var(--brand),var(--brand2));padding:10px 18px;border-radius:99px;font-weight:700;box-shadow:0 8px 24px -8px rgba(124,92,255,.8)}
+@media(max-width:760px){nav .hide-m{display:none}nav{gap:14px}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:80px 0 60px;min-height:calc(100vh - 68px)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:40px 0;text-align:center;min-height:0}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:13px;color:#d9d4ff;font-weight:600}
+.eyebrow .dot{width:20px;height:20px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:#0b0820;font-size:11px;font-weight:900;box-shadow:0 0 0 4px rgba(61,220,177,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(61,220,177,0)}}
+h1{font-size:clamp(40px,6.2vw,76px);line-height:1;letter-spacing:-2.5px;margin:22px 0 20px;font-weight:900}
+.grad{background:linear-gradient(90deg,#a48bff,#ff8f70 55%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--muted);max-width:560px}@media(max-width:900px){.lead{margin:0 auto}}
+.ctas{display:flex;gap:14px;margin:32px 0 26px;flex-wrap:wrap}@media(max-width:900px){.ctas{justify-content:center}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:14px;font-weight:800;font-size:16px;min-height:52px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(90deg,var(--brand),#a855f7 50%,var(--brand2));box-shadow:0 18px 40px -12px rgba(124,92,255,.85)}
+.btn.glass{background:var(--glass);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+.btn .play{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font-size:11px}
+.trust{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}.trust b{color:#fff}@media(max-width:900px){.trust{justify-content:center}}
+.trust span{display:flex;align-items:center;gap:7px}.trust span:before{content:"✓";color:var(--mint);font-weight:900}
+.stage3d{position:relative;height:520px;perspective:1200px;display:grid;place-items:center}@media(max-width:900px){.stage3d{height:400px}}
+.card3d{position:relative;width:min(400px,82vw);aspect-ratio:1.586;border-radius:24px;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-18deg) rotateZ(3deg);transition:transform .15s ease-out;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.card3d .face{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#17122e 0%,#2e2370 45%,#6b3fd6 75%,#ff7a59 120%);box-shadow:0 50px 90px -25px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.18);padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.card3d .face:before{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);animation:sweep 4.5s ease-in-out infinite;mix-blend-mode:overlay}
+@keyframes sweep{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.card3d .chip{width:44px;height:34px;border-radius:7px;background:linear-gradient(135deg,#f6d27a,#b8892f);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.card3d .row{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.card3d .nfc{width:34px;height:34px;opacity:.9}
+.card3d .title{font-size:clamp(20px,2.4vw,26px);font-weight:900;line-height:1.15;position:relative}
+.card3d .stars{color:#ffd166;letter-spacing:3px;font-size:18px;margin-top:6px}
+.card3d .brand{font-size:11px;letter-spacing:4px;opacity:.8;font-weight:700;position:relative}
+.card3d .qr{position:absolute;right:22px;bottom:22px;width:62px;height:62px;background:#fff;border-radius:10px;padding:6px}
+.waves{position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%)}
+.waves i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(164,139,255,.6);animation:wave 3s ease-out infinite}
+.waves i:nth-child(2){animation-delay:1s}.waves i:nth-child(3){animation-delay:2s}
+@keyframes wave{from{transform:scale(1);opacity:1}to{transform:scale(55);opacity:0}}
+.chipf{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:16px;background:rgba(20,16,48,.7);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -15px rgba(0,0,0,.7);font-size:14px;white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.chipf svg{width:26px;height:26px}.chipf small{display:block;color:var(--muted);font-size:12px}
+.f1{top:6%;left:-2%}.f2{bottom:10%;right:-2%;animation-delay:-2s}.f3{top:12%;right:2%;animation-delay:-3.5s}
+@media(max-width:900px){.f1{left:2%;top:0}.f2{right:2%;bottom:0}.f3{display:none}}
+.plus{color:var(--mint);font-weight:800}
+.marquee{position:relative;z-index:1;border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:20px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:scroll 32s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.plat{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:15px}.plat svg{width:24px;height:24px}
+section.block{padding:110px 0 20px}
+.kicker{color:#b9a8ff;font-weight:800;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,50px);letter-spacing:-1.5px;line-height:1.05;margin:12px 0 16px;font-weight:900}
+.sub{color:var(--muted);font-size:18px;max-width:620px;line-height:1.6}
+.center{text-align:center}.center .sub{margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{padding:26px;border-radius:20px;background:var(--glass);border:1px solid var(--line);text-align:center}
+.stat .n{font-size:46px;font-weight:900;letter-spacing:-2px;background:linear-gradient(180deg,#fff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{color:var(--muted);font-size:14px;margin-top:4px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:46px}
+.tile{position:relative;border-radius:24px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);overflow:hidden;min-height:250px;transition:border-color .3s,transform .3s}
+.tile:hover{border-color:rgba(164,139,255,.5);transform:translateY(-4px)}
+.tile:after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(124,92,255,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}.tile:hover:after{opacity:1}
+.tile h3{font-size:22px;margin:0 0 8px;letter-spacing:-.4px}.tile p{color:var(--muted);margin:0;line-height:1.55}
+.s3{grid-column:span 3}.s2{grid-column:span 2}.s4{grid-column:span 4}@media(max-width:900px){.s3,.s2,.s4{grid-column:span 6}}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.35);font-size:22px}
+.switcher{margin-top:22px;display:flex;flex-direction:column;gap:9px}
+.switcher div{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:all .4s;opacity:.45;font-size:14px}
+.switcher div.on{opacity:1;background:rgba(124,92,255,.16);border-color:rgba(164,139,255,.55);transform:translateX(6px)}
+.switcher svg{width:22px;height:22px}.switcher .tag{margin-left:auto;font-size:11px;font-weight:800;color:var(--mint);opacity:0}.switcher div.on .tag{opacity:1}
+.bars{display:flex;align-items:flex-end;gap:7px;height:120px;margin-top:22px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#a48bff,#5b3df5);height:var(--h);transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.9,.3,1)}
+.in .bars i{transform:scaleY(1)}.bars i:nth-child(odd){transition-delay:.08s}.bars i:last-child{background:linear-gradient(180deg,#ffd166,#ff7a59)}
+.phones{display:flex;gap:12px;margin-top:20px}.phones div{flex:1;padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center;font-weight:700}
+.phones small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;position:relative}@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{padding:30px;border-radius:24px;background:var(--glass);border:1px solid var(--line);position:relative}
+.step .num{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,var(--brand),var(--brand2));margin-bottom:18px;box-shadow:0 12px 30px -10px rgba(124,92,255,.9)}
+.step h3{margin:0 0 8px;font-size:21px}.step p{margin:0;color:var(--muted);line-height:1.55}
+.dash{margin-top:46px;border-radius:24px;border:1px solid rgba(255,255,255,.14);background:rgba(16,12,40,.75);backdrop-filter:blur(20px);box-shadow:0 60px 120px -40px rgba(124,92,255,.55);overflow:hidden}
+.dash .top{display:flex;gap:7px;padding:14px 18px;border-bottom:1px solid var(--line)}.dash .top i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dash .top i:nth-child(2){background:#febc2e}.dash .top i:nth-child(3){background:#28c840}
+.dash .top span{margin-left:14px;color:var(--muted);font-size:13px}
+.dash .body{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:22px}@media(max-width:760px){.dash .body{grid-template-columns:1fr 1fr}}
+.kpi{padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.kpi .l{color:var(--muted);font-size:13px}.kpi .n{font-size:30px;font-weight:900;margin-top:4px}.kpi .u{color:var(--mint);font-size:12px;font-weight:700}
+.chart{grid-column:1/-1;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.chart path.line{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.2s ease}.in .chart path.line{stroke-dashoffset:0}
+.uses{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px}@media(max-width:900px){.uses{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.uses{grid-template-columns:1fr 1fr}}
+.use{padding:22px 14px;border-radius:20px;background:var(--glass);border:1px solid var(--line);text-align:center;transition:transform .3s}.use:hover{transform:translateY(-5px) rotate(-1deg)}
+.use .e{font-size:34px}.use b{display:block;margin-top:8px}
+.final{margin:120px 0 60px;padding:70px 28px;border-radius:32px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#2a1d78,#6b3fd6 50%,#ff7a59);box-shadow:0 60px 120px -40px rgba(255,122,89,.5)}
+.final:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.25),transparent 40%)}
+.final h2{position:relative}.final p{position:relative;font-size:19px;opacity:.92;max-width:580px;margin:0 auto 28px}
+.final .btn.primary{background:#fff;color:#1b1530;box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}.final .ctas{justify-content:center;position:relative}
+.guar{position:relative;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:14px;opacity:.9}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bars i{transform:none}.chart path.line{stroke-dashoffset:0}}
+</style></head><body>
+<div class="aurora"><i></i><i></i><i></i></div><div class="grid-bg"></div>
+
+<header><div class="wrap"><a class="logo" href="/kudocard/"><span class="mark"></span><b>Kudo<span>Card</span></b></a>
+<nav><a class="hide-m" href="#features">Features</a><a class="hide-m" href="#how">How it works</a><a href="/kudocard/demo/">Live demo</a><a href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/login">Log in</a><a class="pillbtn" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/activate">Link my card</a></nav></div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="eyebrow"><span class="dot">✓</span>Works on every iPhone &amp; Android · No app</span>
+    <h1>One tap.<br><span class="grad">Five stars.</span></h1>
+    <p class="lead">KudoCard is the premium NFC + QR card that turns happy customers into Google reviews, followers and repeat visits. They tap it, and you watch your reputation grow in a live dashboard.</p>
+    <div class="ctas"><a class="btn primary" href="/kudocard/demo/"><span class="play">▶</span>Watch it work live</a><a class="btn glass" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/activate">Link my card →</a></div>
+    <div class="trust"><span><b>2-minute</b>&nbsp;setup</span><span>Change the link&nbsp;<b>anytime</b></span><span><b>Every tap</b>&nbsp;tracked</span></div>
+  </div>
+  <div class="stage3d" id="stage">
+    <div class="waves"><i></i><i></i><i></i></div>
+    <div class="chipf f1"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.7H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 13.9a6.6 6.6 0 0 1 0-4.2V6.8H2a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 6.8l3.7 2.9C6.6 7.3 9.1 5.4 12 5.4z"/></svg><div><span class="plus">+1</span> new review <span style="color:#ffd166">★★★★★</span><small>Front counter · just now</small></div></div>
+    <div class="chipf f2"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg><div><span class="plus" id="fcount">+12</span> new followers<small>Table tents · today</small></div></div>
+    <div class="chipf f3"><span style="font-size:22px">📈</span><div><b id="tcount">1,284</b> taps<small>this month</small></div></div>
+    <div class="card3d" id="card"><div class="face">
+      <div class="row"><div class="chip"></div><svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a6 6 0 0 1 0 7M9.5 6a10 10 0 0 1 0 12M13 3.5a14 14 0 0 1 0 17"/></svg></div>
+      <div><div class="title">Loved your visit?<br>Tap to review us</div><div class="stars">★★★★★</div></div>
+      <div class="brand">KUDOCARD</div>
+      <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#111" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2v3h3V2zM16 2v3h3V2zM2 16v3h3v-3zM9 1h1v2H9zM11 2h2v1h-2zM8 4h2v2H8zM11 5h1v3h-1zM9 8h2v1H9zM1 9h2v1H1zM4 8h3v1H4zM13 8h2v2h-2zM17 9h3v1h-3zM8 10h1v2H8zM10 11h3v1h-3zM15 11h2v1h-2zM19 11h2v2h-2zM2 11h2v2H2zM5 12h2v1H5zM9 13h2v2H9zM12 13h1v3h-1zM14 14h3v1h-3zM18 14h1v2h-1zM8 16h2v1H8zM14 16h2v2h-2zM17 17h3v1h-3zM10 18h2v3h-2zM13 19h2v2h-2zM16 19h1v2h-1zM19 19h2v2h-2zM0 0"/></svg>
+    </div></div>
+  </div>
+</div>
+
+<div class="marquee"><div class="track"><span class="plat"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.7H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 13.9a6.6 6.6 0 0 1 0-4.2V6.8H2a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 6.8l3.7 2.9C6.6 7.3 9.1 5.4 12 5.4z"/></svg><b>Google reviews</b></span><span class="plat"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg><b>Instagram</b></span><span class="plat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M13.4 21v-7h2.4l.4-2.8h-2.8V9.4c0-.8.2-1.4 1.4-1.4h1.5V5.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.4v7h3z"/></svg><b>Facebook</b></span><span class="plat"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#111"/><path fill="#25F4EE" d="M10 10.3v-1a6 6 0 0 0-1-.1 5 5 0 1 0 3.6 8.6 5 5 0 0 1-2.6-7.5z"/><path fill="#FE2C55" d="M16.5 7.2a3.8 3.8 0 0 1-1.7-2.5h-1.3v9.8a2 2 0 1 1-1.4-2v-2.4a4.4 4.4 0 1 0 3.8 4.4V9.6a6.4 6.4 0 0 0 3.7 1.2V8.3c-1.2 0-2.2-.4-3.1-1.1z"/><path fill="#fff" d="M15.8 9.6v4.9a4.4 4.4 0 0 1-6.9 3.6 4.4 4.4 0 0 0 7.6-3V9.9a6.4 6.4 0 0 0 3.7 1.2V10a4 4 0 0 1-4.4-.4zM13.5 4.7h-1v9.8a2 2 0 0 1-3.3 1.5 2 2 0 0 0 3-1.7V4.7z"/></svg><b>TikTok</b></span><span class="plat"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#D32323"/><path fill="#fff" d="M10.6 4.2c.5-.2 1.1.1 1.2.6l.4 7.2c0 .7-.8 1-1.2.4L7.3 6.5c-.3-.4-.1-1 .3-1.2zm2.8 8.8 3.9-1c.6-.1 1 .4.8 1l-1 2.6c-.2.5-.8.7-1.2.3l-2.9-1.9c-.5-.3-.3-1 .4-1zm-1.2 1.9.3 4c0 .6-.5 1-1 .8l-2.6-.9c-.5-.2-.6-.8-.3-1.2l2.4-3.1c.4-.4 1.1-.2 1.2.4zm-1.7-2.2-3.8 1c-.6.2-1.1-.3-1-.9l.5-2.7c.1-.6.7-.8 1.2-.5l3.3 1.8c.5.3.4 1.2-.2 1.3zm3.4-1.6 2.4-3.1c.4-.5 1-.4 1.3.1l1 2.5c.2.5-.1 1-.7 1.1l-3.8.6c-.7.1-1-.6-.2-1.2z"/></svg><b>Yelp</b></span><span class="plat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AF87"/><circle cx="8" cy="13" r="3" fill="#fff"/><circle cx="16" cy="13" r="3" fill="#fff"/><circle cx="8" cy="13" r="1.3" fill="#111"/><circle cx="16" cy="13" r="1.3" fill="#111"/><path d="M5 9.5c4-2.5 10-2.5 14 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg><b>TripAdvisor</b></span><span class="plat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#7C3AED"/><path d="M3 12h18M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" stroke="#fff" stroke-width="1.4" fill="none"/></svg><b>Your website</b></span><span class="plat"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.7H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 13.9a6.6 6.6 0 0 1 0-4.2V6.8H2a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 6.8l3.7 2.9C6.6 7.3 9.1 5.4 12 5.4z"/></svg><b>Google reviews</b></span><span class="plat"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg><b>Instagram</b></span><span class="plat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M13.4 21v-7h2.4l.4-2.8h-2.8V9.4c0-.8.2-1.4 1.4-1.4h1.5V5.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.4v7h3z"/></svg><b>Facebook</b></span><span class="plat"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#111"/><path fill="#25F4EE" d="M10 10.3v-1a6 6 0 0 0-1-.1 5 5 0 1 0 3.6 8.6 5 5 0 0 1-2.6-7.5z"/><path fill="#FE2C55" d="M16.5 7.2a3.8 3.8 0 0 1-1.7-2.5h-1.3v9.8a2 2 0 1 1-1.4-2v-2.4a4.4 4.4 0 1 0 3.8 4.4V9.6a6.4 6.4 0 0 0 3.7 1.2V8.3c-1.2 0-2.2-.4-3.1-1.1z"/><path fill="#fff" d="M15.8 9.6v4.9a4.4 4.4 0 0 1-6.9 3.6 4.4 4.4 0 0 0 7.6-3V9.9a6.4 6.4 0 0 0 3.7 1.2V10a4 4 0 0 1-4.4-.4zM13.5 4.7h-1v9.8a2 2 0 0 1-3.3 1.5 2 2 0 0 0 3-1.7V4.7z"/></svg><b>TikTok</b></span><span class="plat"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#D32323"/><path fill="#fff" d="M10.6 4.2c.5-.2 1.1.1 1.2.6l.4 7.2c0 .7-.8 1-1.2.4L7.3 6.5c-.3-.4-.1-1 .3-1.2zm2.8 8.8 3.9-1c.6-.1 1 .4.8 1l-1 2.6c-.2.5-.8.7-1.2.3l-2.9-1.9c-.5-.3-.3-1 .4-1zm-1.2 1.9.3 4c0 .6-.5 1-1 .8l-2.6-.9c-.5-.2-.6-.8-.3-1.2l2.4-3.1c.4-.4 1.1-.2 1.2.4zm-1.7-2.2-3.8 1c-.6.2-1.1-.3-1-.9l.5-2.7c.1-.6.7-.8 1.2-.5l3.3 1.8c.5.3.4 1.2-.2 1.3zm3.4-1.6 2.4-3.1c.4-.5 1-.4 1.3.1l1 2.5c.2.5-.1 1-.7 1.1l-3.8.6c-.7.1-1-.6-.2-1.2z"/></svg><b>Yelp</b></span><span class="plat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00AF87"/><circle cx="8" cy="13" r="3" fill="#fff"/><circle cx="16" cy="13" r="3" fill="#fff"/><circle cx="8" cy="13" r="1.3" fill="#111"/><circle cx="16" cy="13" r="1.3" fill="#111"/><path d="M5 9.5c4-2.5 10-2.5 14 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg><b>TripAdvisor</b></span><span class="plat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#7C3AED"/><path d="M3 12h18M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" stroke="#fff" stroke-width="1.4" fill="none"/></svg><b>Your website</b></span></div></div>
+
+<div class="wrap">
+<section class="block center reveal">
+  <div class="kicker">Why it works</div>
+  <h2>Asking for reviews, made effortless</h2>
+  <p class="sub">Most happy customers never leave a review because it takes too many steps. KudoCard gets it down to one tap.</p>
+  <div class="stats">
+    <div class="stat"><div class="n" data-count="1">0</div><div class="l">tap to open your review page</div></div>
+    <div class="stat"><div class="n" data-count="0">0</div><div class="l">apps to download</div></div>
+    <div class="stat"><div class="n" data-count="2" data-suffix=" min">0</div><div class="l">to set up a new card</div></div>
+    <div class="stat"><div class="n" data-count="7">0</div><div class="l">places a card can send customers</div></div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="center reveal"><div class="kicker">Features</div><h2>Everything you need.<br>Nothing you don't.</h2></div>
+  <div class="bento">
+    <div class="tile s3 reveal"><div class="ico">🔁</div><h3>One card, any goal</h3><p>Reviews this month, Instagram followers next month. Switch it yourself in seconds, with no reprinting and no support ticket.</p>
+      <div class="switcher" id="sw"><div class="on"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.7H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 13.9a6.6 6.6 0 0 1 0-4.2V6.8H2a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 6.8l3.7 2.9C6.6 7.3 9.1 5.4 12 5.4z"/></svg>Google reviews<span class="tag">LIVE</span></div><div class=""><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg>Instagram<span class="tag">LIVE</span></div><div class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M13.4 21v-7h2.4l.4-2.8h-2.8V9.4c0-.8.2-1.4 1.4-1.4h1.5V5.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.4v7h3z"/></svg>Facebook<span class="tag">LIVE</span></div><div class=""><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#111"/><path fill="#25F4EE" d="M10 10.3v-1a6 6 0 0 0-1-.1 5 5 0 1 0 3.6 8.6 5 5 0 0 1-2.6-7.5z"/><path fill="#FE2C55" d="M16.5 7.2a3.8 3.8 0 0 1-1.7-2.5h-1.3v9.8a2 2 0 1 1-1.4-2v-2.4a4.4 4.4 0 1 0 3.8 4.4V9.6a6.4 6.4 0 0 0 3.7 1.2V8.3c-1.2 0-2.2-.4-3.1-1.1z"/><path fill="#fff" d="M15.8 9.6v4.9a4.4 4.4 0 0 1-6.9 3.6 4.4 4.4 0 0 0 7.6-3V9.9a6.4 6.4 0 0 0 3.7 1.2V10a4 4 0 0 1-4.4-.4zM13.5 4.7h-1v9.8a2 2 0 0 1-3.3 1.5 2 2 0 0 0 3-1.7V4.7z"/></svg>TikTok<span class="tag">LIVE</span></div></div></div>
+    <div class="tile s3 reveal"><div class="ico">📊</div><h3>See every tap, live</h3><p>Taps per day, this week vs last, NFC vs QR, iPhone vs Android, per card and location.</p>
+      <div class="bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:63%"></i><i style="--h:58%"></i><i style="--h:72%"></i><i style="--h:66%"></i><i style="--h:81%"></i><i style="--h:77%"></i><i style="--h:92%"></i><i style="--h:86%"></i><i style="--h:100%"></i></div></div>
+    <div class="tile s2 reveal"><div class="ico">📱</div><h3>Every phone</h3><p>NFC on modern phones, QR code backup on the rest.</p>
+      <div class="phones"><div>iPhone<small>XS &amp; newer</small></div><div>Android<small>with NFC</small></div></div></div>
+    <div class="tile s2 reveal"><div class="ico">⚡</div><h3>2-minute setup</h3><p>Tap the new card, create an account, paste your link. That's it, and it's fully self-service.</p></div>
+    <div class="tile s2 reveal"><div class="ico">✨</div><h3>Premium by design</h3><p>A card customers want to touch, one that looks like part of your brand and not a sticker.</p></div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="center reveal"><div class="kicker">How it works</div><h2>Live in three steps</h2></div>
+  <div class="steps">
+    <div class="step reveal"><div class="num">1</div><h3>Tap your new card</h3><p>Hold it to your phone. Its setup page opens instantly, with no app needed.</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>Link it to your business</h3><p>Choose Google reviews, Instagram, Facebook, TikTok, Yelp, TripAdvisor or your website.</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>Watch reviews roll in</h3><p>Put it on the counter. Every tap shows up in your dashboard right away.</p></div>
+  </div>
+  <div class="dash reveal"><div class="top"><i></i><i></i><i></i><span>kudocard.com/dashboard · Sunrise Cafe</span></div>
+    <div class="body">
+      <div class="kpi"><div class="l">Total taps</div><div class="n">864</div><div class="u">▲ all time</div></div>
+      <div class="kpi"><div class="l">Last 7 days</div><div class="n">176</div><div class="u">▲ 5% vs last week</div></div>
+      <div class="kpi"><div class="l">NFC taps</div><div class="n">70%</div><div class="u">QR scans 30%</div></div>
+      <div class="kpi"><div class="l">Active cards</div><div class="n">3</div><div class="u">3 locations</div></div>
+      <div class="chart"><svg viewBox="0 0 800 160" width="100%" preserveAspectRatio="none" style="height:160px"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".45"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 130 C60 120 90 125 140 110 S240 90 300 98 S400 70 460 74 S560 50 620 44 S720 30 800 14 L800 160 L0 160Z" fill="url(#ar)"/>
+        <path class="line" d="M0 130 C60 120 90 125 140 110 S240 90 300 98 S400 70 460 74 S560 50 620 44 S720 30 800 14" fill="none" stroke="#a48bff" stroke-width="3"/></svg></div>
+    </div></div>
+  <p class="center" style="color:var(--muted);font-size:13px;margin-top:12px">Sample dashboard with example data</p>
+</section>
+
+<section class="block center">
+  <div class="reveal"><div class="kicker">Made for</div><h2>Any business that lives on reviews</h2></div>
+  <div class="uses">
+    <div class="use reveal"><div class="e">☕</div><b>Cafés</b></div><div class="use reveal"><div class="e">💇</div><b>Salons</b></div><div class="use reveal"><div class="e">🏋️</div><b>Gyms</b></div><div class="use reveal"><div class="e">🍽️</div><b>Restaurants</b></div><div class="use reveal"><div class="e">🏡</div><b>Real estate</b></div><div class="use reveal"><div class="e">🛍️</div><b>Retail</b></div><div class="use reveal"><div class="e">🚗</div><b>Auto shops</b></div><div class="use reveal"><div class="e">🦷</div><b>Clinics</b></div><div class="use reveal"><div class="e">🏨</div><b>Hotels</b></div><div class="use reveal"><div class="e">⛽</div><b>Gas stations</b></div><div class="use reveal"><div class="e">🎉</div><b>Events</b></div><div class="use reveal"><div class="e">💼</div><b>Services</b></div>
+  </div>
+</section>
+
+<div class="final reveal"><h2>Your next 5-star review is one tap away.</h2>
+  <p>See it working right now, then link your own card in under two minutes.</p>
+  <div class="ctas"><a class="btn primary" href="/kudocard/demo/"><span class="play" style="background:#1b1530;color:#fff">▶</span>Try the live demo</a><a class="btn glass" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/activate">Link my card →</a></div>
+  <div class="guar"><span>✓ 30-day money-back guarantee</span><span>✓ Works without an app</span><span>✓ Change links anytime</span></div></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 KudoCard</span><span><a href="/kudocard/demo/">Live demo</a> · <a href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/activate">Link a card</a> · <a href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/login">Log in</a></span></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 3D tilt following the pointer
+  const stage = document.getElementById('stage'), card = document.getElementById('card');
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = 'rotateX(' + (-y * 22) + 'deg) rotateY(' + (x * 28) + 'deg)'; });
+    stage.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  }
+  // Tile spotlight
+  document.querySelectorAll('.tile').forEach((t) => t.addEventListener('pointermove', (e) => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+  // Scroll reveal + counters
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; en.target.classList.add('in'); io.unobserve(en.target);
+    en.target.querySelectorAll('[data-count]').forEach((n) => { const end = +n.dataset.count, suf = n.dataset.suffix || ''; let i = 0; const steps = 30; const t = setInterval(() => { i++; n.textContent = Math.round(end * i / steps) + suf; if (i >= steps) clearInterval(t); }, 30); }); }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  // Safety net: never leave content hidden (old browsers, background tabs)
+  const showAll = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
+  addEventListener('scroll', () => setTimeout(showAll, 900), { passive: true }); setTimeout(showAll, 1500);
+  // Link switcher animation
+  const sw = document.querySelectorAll('#sw div'); let k = 0;
+  setInterval(() => { sw[k].classList.remove('on'); k = (k + 1) % sw.length; sw[k].classList.add('on'); }, 1800);
+  // Live-looking counters on floating chips
+  let taps = 1284, fol = 12;
+  setInterval(() => { taps += 1 + Math.floor(Math.random() * 3); document.getElementById('tcount').textContent = taps.toLocaleString(); if (Math.random() < .4) { fol++; document.getElementById('fcount').textContent = '+' + fol; } }, 2200);
+})();
+</script>
+</body></html>
