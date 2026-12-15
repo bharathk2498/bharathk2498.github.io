@@ -28,10 +28,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .muted{color:var(--muted)}
 @media(max-width:600px){header{padding:12px 16px;flex-wrap:wrap;gap:6px}nav a{margin:0 14px 0 0;font-size:15px;display:inline-block;padding:6px 0}main{padding:18px 14px 50px}.hero h1{font-size:34px}h1{font-size:25px}.box{padding:16px}.kpi .n{font-size:26px}.g4,.g2{grid-template-columns:1fr 1fr;gap:10px}.g2{grid-template-columns:1fr}.hide-sm{display:none}.btn{width:100%;text-align:center;margin-bottom:8px}.btn.small{width:auto;margin:0}}
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-body{-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+body{overflow-x:hidden;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
 </style></head><body>
 <header><a class="logo" href="/kudocard/">Kudo<span>Card</span></a><nav><a href="/kudocard/demo/">Live demo</a><a href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/login">Log in</a><a href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/signup">Create account</a></nav></header><main>
 <style>
+.realscan{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;border:2px solid #b9f5dd;background:linear-gradient(135deg,#f3fffa,#fff)}@media(max-width:520px){.realscan{grid-template-columns:1fr;text-align:center}.rs-qr{margin:0 auto}}
+.rs-qr{width:150px;height:150px;padding:8px;background:#fff;border-radius:16px;box-shadow:0 10px 30px -10px rgba(18,161,80,.5)}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#12a150;margin-right:4px;animation:ld 1.2s infinite}@keyframes ld{50%{opacity:.2}}
+.feed li.real{background:linear-gradient(90deg,#ecfdf3,transparent);font-weight:600}.feed .tag{font-size:10px;font-weight:800;color:#fff;background:#12a150;border-radius:99px;padding:2px 7px;margin-right:6px}
 .d-hero{text-align:center;padding:46px 20px 40px;margin:-28px -20px 26px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 10%,#5b3df5 0,transparent 45%),radial-gradient(circle at 90% 30%,#ff7a59 0,transparent 40%),#0b0820;border-radius:0 0 32px 32px}.d-hero p{color:#c9c4e6!important}.d-hero .badge{background:rgba(255,255,255,.1);color:#d9d4ff;border:1px solid rgba(255,255,255,.18)}.d-hero h1 span{background:linear-gradient(90deg,#a48bff,#ff8f70,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent!important}.d-hero h1{font-size:44px;line-height:1.05;margin:.1em 0}.d-hero p{color:var(--muted);font-size:18px;max-width:640px;margin:10px auto}
 .badge{display:inline-block;background:#efeaff;color:var(--brand);font-weight:700;font-size:12px;letter-spacing:1px;padding:6px 12px;border-radius:99px}
 .stage{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}@media(max-width:860px){.stage{grid-template-columns:1fr}.d-hero h1{font-size:32px}}
@@ -51,7 +55,7 @@ body{-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
 .fakebtn{background:#1a73e8;color:#fff;border-radius:20px;padding:9px 22px;font-weight:600;font-size:14px}
 .kcard{position:absolute;width:190px;aspect-ratio:1.586;border-radius:14px;background:linear-gradient(135deg,#1b1530,#3a2a8a 60%,#ff7a59);color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);right:-40px;bottom:40px;transform:rotate(-12deg);transition:all .7s cubic-bezier(.3,1.2,.4,1);z-index:6}
 .kcard.tap{right:calc(50% - 95px);bottom:200px;transform:rotate(0) scale(.92)}
-.kcard .t{font-size:9px;letter-spacing:2px;opacity:.85}.kcard .b{font-size:15px;font-weight:800}.kcard .qr{position:absolute;right:12px;bottom:12px;width:38px;height:38px;background:#fff;border-radius:4px;padding:3px}
+.kcard .t{font-size:9px;letter-spacing:2px;opacity:.85}.kcard .b{font-size:15px;font-weight:800}.kcard .qr{position:absolute;right:10px;bottom:10px;width:46px;height:46px;background:#fff;border-radius:6px;padding:2px}.qr svg{width:100%;height:100%;display:block}
 .ripple{position:absolute;left:50%;top:38%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid #a08bff;opacity:0;z-index:3}
 .ripple.go{animation:rip 1s ease-out 2}@keyframes rip{0%{transform:scale(1);opacity:.9}100%{transform:scale(14);opacity:0}}
 .scanframe{position:absolute;inset:0;background:#000;display:none;z-index:2}.scanframe.show{display:block}
@@ -86,7 +90,8 @@ body{-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
       <div class="dest" id="dest"><div class="bar" id="destUrl"></div><div class="body" id="destBody"></div></div>
     </div></div>
     <div class="kcard" id="kcard"><div class="t">TAP OR SCAN</div><div class="b">Loved your visit?<br>Review us ★★★★★</div><div class="t">KUDOCARD</div>
-      <svg class="qr" viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM1 1v1h1V1zM5 1v1h1V1zM1 5v1h1V5zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" fill="#111" fill-rule="evenodd"/></svg></div>
+      <div class="qr"><svg role="img" aria-label="QR code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h39v39H0z"/><path stroke="#111111" d="M1 1.5h7m7 0h5m1 0h1m3 0h1m3 0h1m1 0h7M1 2.5h1m5 0h1m2 0h3m2 0h2m1 0h3m5 0h3m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m7 0h4m4 0h3m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h5m3 0h4m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h4m3 0h1m3 0h2m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m9 0h1m3 0h1m3 0h3m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m2 0h1m7 0h1m6 0h3M1 9.5h1m1 0h5m2 0h2m1 0h3m3 0h9m3 0h5M1 10.5h2m1 0h2m7 0h1m1 0h4m5 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1M2 11.5h1m4 0h2m2 0h3m5 0h1m1 0h1m3 0h4m3 0h3m1 0h2M1 12.5h1m3 0h1m3 0h4m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1M3 13.5h5m4 0h4m1 0h2m4 0h1m1 0h3m2 0h2m1 0h5M1 14.5h1m4 0h1m3 0h4m1 0h1m2 0h1m1 0h3m1 0h2m4 0h1m1 0h1m3 0h1M1 15.5h8m7 0h3m2 0h2m2 0h5m2 0h3m2 0h1M1 16.5h4m1 0h1m1 0h1m2 0h3m2 0h8m1 0h1m2 0h6m3 0h1M1 17.5h1m2 0h1m1 0h2m3 0h4m2 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1M1 18.5h2m3 0h1m2 0h1m2 0h1m1 0h3m1 0h2m1 0h4m1 0h1m3 0h1m1 0h1m2 0h2M1 19.5h1m1 0h3m1 0h5m1 0h1m1 0h3m1 0h2m2 0h1m3 0h2m1 0h2m1 0h5M1 20.5h1m1 0h1m1 0h2m4 0h1m2 0h3m2 0h5m1 0h1m4 0h4m3 0h1M3 21.5h7m1 0h6m1 0h4m1 0h6m1 0h2m1 0h3M2 22.5h1m1 0h3m3 0h1m3 0h1m5 0h1m3 0h1m1 0h1m2 0h1m4 0h1m1 0h1M2 23.5h6m1 0h2m4 0h3m1 0h1m3 0h1m2 0h3m1 0h5m2 0h1M1 24.5h1m7 0h2m1 0h1m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h3m3 0h1M1 25.5h1m1 0h1m3 0h2m1 0h1m1 0h2m2 0h1m2 0h1m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1M1 26.5h1m2 0h2m2 0h4m1 0h1m2 0h2m4 0h1m1 0h1m4 0h1m4 0h1M1 27.5h1m2 0h7m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h4m5 0h2M1 28.5h1m1 0h3m3 0h1m1 0h1m3 0h1m1 0h1m4 0h2m4 0h4m4 0h1M1 29.5h1m1 0h1m3 0h2m2 0h4m2 0h3m1 0h1m1 0h2m1 0h8m1 0h1m1 0h1M9 30.5h7m2 0h1m1 0h1m1 0h3m3 0h2m3 0h2m1 0h1M1 31.5h7m3 0h3m1 0h2m1 0h1m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M1 32.5h1m5 0h1m1 0h3m4 0h1m1 0h6m1 0h1m3 0h1m3 0h2m1 0h1M1 33.5h1m1 0h3m1 0h1m1 0h6m2 0h1m4 0h1m1 0h3m1 0h6m1 0h1m1 0h1M1 34.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h4m3 0h4m1 0h2m2 0h1M1 35.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m1 0h2m2 0h1m2 0h3m5 0h1m1 0h2M1 36.5h1m5 0h1m2 0h1m1 0h1m1 0h3m3 0h5m4 0h1m3 0h1m3 0h1M1 37.5h7m1 0h3m2 0h5m1 0h2m1 0h5m3 0h1m1 0h1m1 0h3"/></svg>
+</div></div>
   </div>
 
   <div>
@@ -99,9 +104,17 @@ body{-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
       <div class="seg" data-k="purpose"><button class="on" data-v="google">Google review</button><button data-v="instagram">Instagram</button><button data-v="facebook">Facebook</button><button data-v="tiktok">TikTok</button><button data-v="website">Your website</button></div>
       <button class="big" id="tapBtn">Tap the card</button>
     </div>
+    <div class="box realscan" >
+      <div class="rs-qr"><svg role="img" aria-label="QR code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h39v39H0z"/><path stroke="#111111" d="M1 1.5h7m7 0h5m1 0h1m3 0h1m3 0h1m1 0h7M1 2.5h1m5 0h1m2 0h3m2 0h2m1 0h3m5 0h3m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m7 0h4m4 0h3m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h5m3 0h4m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h4m3 0h1m3 0h2m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m9 0h1m3 0h1m3 0h3m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m2 0h1m7 0h1m6 0h3M1 9.5h1m1 0h5m2 0h2m1 0h3m3 0h9m3 0h5M1 10.5h2m1 0h2m7 0h1m1 0h4m5 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1M2 11.5h1m4 0h2m2 0h3m5 0h1m1 0h1m3 0h4m3 0h3m1 0h2M1 12.5h1m3 0h1m3 0h4m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1M3 13.5h5m4 0h4m1 0h2m4 0h1m1 0h3m2 0h2m1 0h5M1 14.5h1m4 0h1m3 0h4m1 0h1m2 0h1m1 0h3m1 0h2m4 0h1m1 0h1m3 0h1M1 15.5h8m7 0h3m2 0h2m2 0h5m2 0h3m2 0h1M1 16.5h4m1 0h1m1 0h1m2 0h3m2 0h8m1 0h1m2 0h6m3 0h1M1 17.5h1m2 0h1m1 0h2m3 0h4m2 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1M1 18.5h2m3 0h1m2 0h1m2 0h1m1 0h3m1 0h2m1 0h4m1 0h1m3 0h1m1 0h1m2 0h2M1 19.5h1m1 0h3m1 0h5m1 0h1m1 0h3m1 0h2m2 0h1m3 0h2m1 0h2m1 0h5M1 20.5h1m1 0h1m1 0h2m4 0h1m2 0h3m2 0h5m1 0h1m4 0h4m3 0h1M3 21.5h7m1 0h6m1 0h4m1 0h6m1 0h2m1 0h3M2 22.5h1m1 0h3m3 0h1m3 0h1m5 0h1m3 0h1m1 0h1m2 0h1m4 0h1m1 0h1M2 23.5h6m1 0h2m4 0h3m1 0h1m3 0h1m2 0h3m1 0h5m2 0h1M1 24.5h1m7 0h2m1 0h1m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h3m3 0h1M1 25.5h1m1 0h1m3 0h2m1 0h1m1 0h2m2 0h1m2 0h1m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1M1 26.5h1m2 0h2m2 0h4m1 0h1m2 0h2m4 0h1m1 0h1m4 0h1m4 0h1M1 27.5h1m2 0h7m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h4m5 0h2M1 28.5h1m1 0h3m3 0h1m1 0h1m3 0h1m1 0h1m4 0h2m4 0h4m4 0h1M1 29.5h1m1 0h1m3 0h2m2 0h4m2 0h3m1 0h1m1 0h2m1 0h8m1 0h1m1 0h1M9 30.5h7m2 0h1m1 0h1m1 0h3m3 0h2m3 0h2m1 0h1M1 31.5h7m3 0h3m1 0h2m1 0h1m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M1 32.5h1m5 0h1m1 0h3m4 0h1m1 0h6m1 0h1m3 0h1m3 0h2m1 0h1M1 33.5h1m1 0h3m1 0h1m1 0h6m2 0h1m4 0h1m1 0h3m1 0h6m1 0h1m1 0h1M1 34.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h4m3 0h4m1 0h2m2 0h1M1 35.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m1 0h2m2 0h1m2 0h3m5 0h1m1 0h2M1 36.5h1m5 0h1m2 0h1m1 0h1m1 0h3m3 0h5m4 0h1m3 0h1m3 0h1M1 37.5h7m1 0h3m2 0h5m1 0h2m1 0h5m3 0h1m1 0h1m1 0h3"/></svg>
+</div>
+      <div><span class="badge" style="background:#e8fff6;color:#067647"><span class="livedot"></span> REAL LIVE</span>
+      <h2 style="margin:10px 0 6px">Scan it with <i>your</i> phone</h2>
+      <p class="muted" style="margin:0">Open your camera and point it at this code. Your phone opens what a customer sees, and this screen updates the moment you scan.</p>
+      <div class="hint" id="liveStatus">Waiting for a scan…</div></div>
+    </div>
     <div class="box live">
       <h2>Your dashboard – updating live</h2>
-      <div class="grid g4" style="grid-template-columns:repeat(4,1fr);gap:8px">
+      <div class="grid g4" style="gap:8px">
         <div><div class="num" id="nTotal">0</div><div class="hint">taps</div></div>
         <div><div class="num" id="nIos">0</div><div class="hint">iPhone</div></div>
         <div><div class="num" id="nAnd">0</div><div class="hint">Android</div></div>
@@ -155,8 +168,11 @@ body{-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   function bump(id, v) { const el = $(id); el.textContent = v; el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 260); }
 
-  $('tapBtn').onclick = async () => {
+  let busy = false; const queue = [];
+  async function play(real) {
+    if (busy) { queue.push(real); return; } busy = true;
     const btn = $('tapBtn'); btn.disabled = true; reset(); setPhone();
+    if (real) toast('📱 Real ' + (st.mode === 'qr' ? 'scan' : 'tap') + ' from ' + (st.phone === 'iPhone' ? 'an iPhone' : 'an Android phone') + ' just now!');
     await wait(120);
     if (st.mode === 'qr') { $('scan').classList.add('show'); $('lock').style.opacity = 0; }
     $('kcard').classList.add('tap'); await wait(700);
@@ -170,11 +186,31 @@ body{-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
     counts.total++; counts[st.phone]++; if (st.mode === 'qr') counts.qr++;
     bump('nTotal', counts.total); bump(st.phone === 'iPhone' ? 'nIos' : 'nAnd', counts[st.phone]); if (st.mode === 'qr') bump('nQr', counts.qr);
     const feed = $('feed'); if (counts.total === 1) feed.innerHTML = '';
-    const li = document.createElement('li'); li.innerHTML = '<span><b>' + st.phone + '</b> · ' + (st.mode === 'qr' ? 'QR scan' : 'NFC tap') + ' → ' + d.label + '</span><span class="muted">just now</span>'; feed.prepend(li);
+    const li = document.createElement('li'); if (real) li.className = 'real'; li.innerHTML = '<span>' + (real ? '<span class="tag">REAL</span>' : '') + '<b>' + st.phone + '</b> · ' + (st.mode === 'qr' ? 'QR scan' : 'NFC tap') + ' → ' + d.label + '</span><span class="muted">just now</span>'; feed.prepend(li);
     if (st.purpose === 'google') { await wait(400); const s = document.querySelectorAll('#stars span'); for (const x of s) { x.classList.add('on'); await wait(150); } const r = REVIEWS[counts.total % REVIEWS.length]; for (let i = 1; i <= r.length; i++) { $('rev').textContent = r.slice(0, i); await wait(28); } }
     if (st.purpose === 'instagram') { await wait(700); const f = $('fol'); if (f) f.textContent = '8,432'; }
-    btn.disabled = false; btn.textContent = 'Tap again';
-  };
+    btn.disabled = false; btn.textContent = 'Tap again'; busy = false;
+    if (queue.length) play(queue.shift());
+  }
+  $('tapBtn').onclick = () => play(false);
   setPhone();
+
+  // Real live scans: poll the app for scans made with visitors' own phones
+  const LIVE = "https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev";
+  if (LIVE) {
+    let after = null, fails = 0;
+    const setSeg = (k, v) => { st[k] = v; document.querySelectorAll('.seg[data-k="' + k + '"] button').forEach((x) => x.classList.toggle('on', x.dataset.v === v)); };
+    async function poll() {
+      if (document.hidden) return setTimeout(poll, 3000);
+      try {
+        const res = await fetch(LIVE + '/demo/live' + (after === null ? '' : '?after=' + after), { cache: 'no-store' });
+        const j = await res.json(); fails = 0;
+        if (after !== null) for (const t of j.taps) { setSeg('phone', t.device === 'iPhone' ? 'iPhone' : 'Android'); setSeg('mode', t.source); $('liveStatus').textContent = 'Last real scan: ' + t.device + ', just now'; play(true); }
+        after = j.seq; $('liveStatus').firstChild || 0;
+      } catch { fails++; $('liveStatus').textContent = fails > 2 ? 'Live link is asleep right now. The simulated demo still works.' : 'Connecting…'; }
+      setTimeout(poll, fails > 2 ? 15000 : 2000);
+    }
+    poll();
+  }
 })();
 </script></main></body></html>
