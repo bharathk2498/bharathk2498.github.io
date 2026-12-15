@@ -70,7 +70,7 @@ h1{font-size:clamp(40px,6.2vw,76px);line-height:1;letter-spacing:-2.5px;margin:2
 .btn .play{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font-size:11px}
 .trust{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}.trust b{color:#fff}@media(max-width:900px){.trust{justify-content:center}}
 .trust span{display:flex;align-items:center;gap:7px}.trust span:before{content:"✓";color:var(--mint);font-weight:900}
-.stage3d{position:relative;height:660px;perspective:1200px;display:grid;place-items:center}@media(max-width:900px){.htext{display:contents}.hero h1{order:-2;margin:0 0 4px}.stage3d{height:540px;order:-1;margin-top:-6px}.card3d{width:min(250px,56vw)}}@media(max-width:480px){.stage3d{height:540px}}
+.stage3d{position:relative;height:660px;perspective:1200px;display:grid;place-items:center}@media(max-width:900px){.htext{display:contents}.hero h1{order:-2;margin:0 0 4px}.stage3d{height:auto;order:-1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 0 6px}.stage3d .card3d{order:0;margin-bottom:22px}.stage3d .chipf{position:relative;inset:auto;order:1}.card3d{width:min(250px,56vw)}}
 .card3d{position:relative;width:min(270px,62vw);aspect-ratio:.64;border-radius:20px;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-18deg) rotateZ(3deg);transition:transform .15s ease-out;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -14px}}
 .flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:flip 10s cubic-bezier(.6,0,.2,1) infinite}
@@ -140,7 +140,7 @@ h2{font-size:clamp(30px,4vw,50px);letter-spacing:-1.5px;line-height:1.05;margin:
 .chart path.line{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.2s ease}.in .chart path.line{stroke-dashoffset:0}
 .uses{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px}@media(max-width:900px){.uses{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.uses{grid-template-columns:1fr 1fr}}
 .use{padding:22px 14px;border-radius:20px;background:var(--glass);border:1px solid var(--line);text-align:center;transition:transform .3s}.use:hover{transform:translateY(-5px) rotate(-1deg)}
-.use .e{font-size:34px}.use b{display:block;margin-top:8px}
+.use .e{font-size:34px}.use b{display:block;margin-top:8px}.tradies h3{font-size:clamp(24px,3vw,34px);margin:8px 0 10px;font-weight:800;letter-spacing:-.5px}.tradies .sub{max-width:640px;margin:0 auto}
 .final{margin:120px 0 60px;padding:70px 28px;border-radius:32px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#3a0d06,#B3200E 50%,#FF8A3D);box-shadow:0 60px 120px -40px rgba(255,122,89,.5)}
 .final:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.25),transparent 40%)}
 .final h2{position:relative}.final p{position:relative;font-size:19px;opacity:.92;max-width:580px;margin:0 auto 28px}
@@ -254,6 +254,11 @@ input[type=range]{width:100%;accent-color:#F03C24;height:28px;margin-bottom:18px
   <div class="uses">
     <div class="use reveal"><div class="e">☕</div><b>Cafés</b></div><div class="use reveal"><div class="e">💇</div><b>Salons</b></div><div class="use reveal"><div class="e">🏋️</div><b>Gyms</b></div><div class="use reveal"><div class="e">🍽️</div><b>Restaurants</b></div><div class="use reveal"><div class="e">🏡</div><b>Real estate</b></div><div class="use reveal"><div class="e">🛍️</div><b>Retail</b></div><div class="use reveal"><div class="e">🚗</div><b>Auto shops</b></div><div class="use reveal"><div class="e">🦷</div><b>Clinics</b></div><div class="use reveal"><div class="e">🏨</div><b>Hotels</b></div><div class="use reveal"><div class="e">⛽</div><b>Gas stations</b></div><div class="use reveal"><div class="e">🎉</div><b>Events</b></div><div class="use reveal"><div class="e">💼</div><b>Services</b></div>
   </div>
+  <div class="reveal tradies"><div class="kicker" style="margin-top:56px">Tradies &amp; home services</div><h3>No shop counter? No problem.</h3>
+  <p class="sub">Stick it on the van or ute, hang it on your keyring, or print the QR on your quotes and invoices. Finish the job, the customer taps – done. Or send the review link by text or WhatsApp before you drive off.</p></div>
+  <div class="uses">
+    <div class="use reveal"><div class="e">🔧</div><b>Plumbers</b></div><div class="use reveal"><div class="e">⚡</div><b>Electricians</b></div><div class="use reveal"><div class="e">🔨</div><b>Builders & carpenters</b></div><div class="use reveal"><div class="e">🎨</div><b>Painters</b></div><div class="use reveal"><div class="e">❄️</div><b>Air-con & HVAC</b></div><div class="use reveal"><div class="e">🌿</div><b>Landscapers & gardeners</b></div><div class="use reveal"><div class="e">🧹</div><b>Cleaners</b></div><div class="use reveal"><div class="e">🔑</div><b>Locksmiths</b></div><div class="use reveal"><div class="e">🏠</div><b>Roofers & gutters</b></div><div class="use reveal"><div class="e">🐜</div><b>Pest control</b></div><div class="use reveal"><div class="e">🚚</div><b>Removalists</b></div><div class="use reveal"><div class="e">🛠️</div><b>Handymen</b></div>
+  </div>
 </section>
 
 
@@ -300,6 +305,7 @@ input[type=range]{width:100%;accent-color:#F03C24;height:28px;margin-bottom:18px
     <details><summary>Which countries does it work in?</summary><p>Everywhere. KudoCard is built in Australia and set up for Australia, India and the USA: local review sites (ProductReview, Justdial, Zomato, Yelp), phone numbers with +61, +91 and +1, and dates and times shown the way your country writes them. Google reviews, Instagram, Facebook, TikTok and WhatsApp work in every country.</p></details>
     <details><summary>Can I ask customers for a review by text or WhatsApp?</summary><p>Yes. On each card's page, type the customer's name and number and press Text, WhatsApp or Email. Your phone opens with a friendly message and your link ready to send. No extra accounts or fees, and every visit it brings is counted.</p></details>
     <details><summary>I have several shops. Can I see each one?</summary><p>Yes. Give each card a location and your dashboard compares them side by side, so you can see which branch collects the most reviews.</p></details>
+    <details><summary>I'm a tradie with no shop. Does it work for me?</summary><p>Yes, it's perfect for plumbers, electricians, builders, cleaners and every other trade. Put a KudoCard on the van, your keyring or your toolbox, and print its QR code on quotes and invoices. When the job is done, the customer taps it on the spot, or you text or WhatsApp them the link from the card's page.</p></details>
     <details><summary>Which phones work?</summary><p>NFC tapping works on iPhone XS and newer and on Android phones with NFC turned on, which covers most phones made in recent years. Every phone with a camera can scan the QR code on the card.</p></details>
     <details><summary>Can I change where the card sends people?</summary><p>Yes, as often as you like. Open your dashboard, pick Google reviews, Instagram, Facebook, TikTok, WhatsApp, Yelp, TripAdvisor, ProductReview, Trustpilot, Justdial, Zomato or your website, and save. The very next tap goes to the new link.</p></details>
     <details><summary>How do I set up a new card?</summary><p>Tap it with your phone, or type the code from the back on the Link a card page. Create your account, paste your link, and you're done in about two minutes.</p></details>
