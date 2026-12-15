@@ -158,8 +158,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
 .panel{min-width:0;padding:30px;border-radius:24px;background:var(--glass);border:1px solid var(--line)}
 .panel label{display:flex;justify-content:space-between;font-weight:700;margin:6px 0 10px}.panel label b{color:#FF9F85}
 input[type=range]{width:100%;accent-color:#F03C24;height:28px;margin-bottom:18px}
-.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:480px){.result div{padding:14px}.result .n{font-size:32px!important}}.result div{padding:20px;border-radius:18px;background:rgba(240,60,36,.12);border:1px solid rgba(255,107,74,.3)}
-.result .n{font-size:42px;font-weight:900;letter-spacing:-1.5px}.result .l{color:var(--muted);font-size:13px}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:480px){.result>div{padding:14px}}.result>div{padding:20px;border-radius:18px;background:rgba(240,60,36,.12);border:1px solid rgba(255,107,74,.3)}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}@media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.vcard{padding:24px;border-radius:22px;background:var(--glass);border:1px solid var(--line);transition:transform .3s,border-color .3s}.vcard:hover{transform:translateY(-4px);border-color:rgba(240,60,36,.5)}
+.vcard .ve{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,rgba(240,60,36,.3),rgba(247,181,0,.18));border:1px solid rgba(247,181,0,.3)}
+.vcard h3{margin:14px 0 6px;font-size:19px;font-weight:800}.vcard p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
+.cur{display:inline-flex;gap:6px;margin-top:18px;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}.cur button{font:inherit;font-weight:700;font-size:14px;color:var(--muted);background:none;border:0;padding:8px 14px;border-radius:999px;cursor:pointer}.cur button.on{background:linear-gradient(100deg,#B3200E,var(--brand));color:#fff}
+.roi-hero{text-align:center;padding:22px 16px;margin-bottom:14px;border-radius:20px;background:linear-gradient(135deg,rgba(240,60,36,.28),rgba(247,181,0,.12));border:1px solid rgba(247,181,0,.35)}.roi-hero .l{color:var(--muted);font-size:14px;font-weight:600}
+.roi-hero .big{font-size:clamp(40px,7vw,60px);font-weight:900;letter-spacing:-2px;line-height:1.1;background:linear-gradient(90deg,#fff,#F7B500);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.roi-life{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:var(--muted)}.roi-life b{color:#fff;font-size:18px}.roi-row{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin-top:8px;font-size:15px}.roi-row b{color:#F7B500;font-size:18px}
+.result .n{white-space:nowrap;font-size:clamp(24px,7.5vw,42px);font-weight:900;letter-spacing:-1.5px}.result .l{color:var(--muted);font-size:13px}
 .note{color:var(--muted);font-size:12px;margin-top:14px}
 .cmp{margin-top:44px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--glass)}
 .cmp table{width:100%;border-collapse:collapse;font-size:15px}.cmp th,.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line)}
@@ -176,7 +184,7 @@ input[type=range]{width:100%;accent-color:#F03C24;height:28px;margin-bottom:18px
 <div class="aurora"><i></i><i></i><i></i></div><div class="grid-bg"></div>
 
 <header><div class="wrap"><a class="brandlink" href="/kudocard/"><span class="kc-logo" style="font-size:26px" aria-label="KudoCard"><span class="r">Kud</span><span class="o">o<svg class="up" viewBox="0 0 40 18" aria-hidden="true"><path d="M8 17a12 12 0 0 1 24 0" fill="none" stroke="#F03C24" stroke-width="3.4" stroke-linecap="round"/><path d="M2 17a18 18 0 0 1 36 0" fill="none" stroke="#F03C24" stroke-width="3.4" stroke-linecap="round"/></svg><svg class="dn" viewBox="0 0 40 18" aria-hidden="true"><path d="M8 17a12 12 0 0 1 24 0" fill="none" stroke="#F03C24" stroke-width="3.4" stroke-linecap="round"/><path d="M2 17a18 18 0 0 1 36 0" fill="none" stroke="#F03C24" stroke-width="3.4" stroke-linecap="round"/></svg></span><span class="c">Card</span><span class="d">.</span></span></a>
-<nav><a class="hide-m" href="#features">Features</a><a class="hide-m" href="#how">How it works</a><a class="hide-m" href="#faq">FAQ</a><a class="hide-m" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/guide">Guide</a><a href="/kudocard/demo/">Live demo</a><a class="hide-s" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/login">Log in</a><a class="pillbtn" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/activate">Link my card</a></nav></div></header>
+<nav><a class="hide-m" href="#features">Features</a><a class="hide-m" href="#how">How it works</a><a class="hide-m" href="#why">Why</a><a class="hide-m" href="#calc">ROI</a><a class="hide-m" href="#faq">FAQ</a><a class="hide-m" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/guide">Guide</a><a href="/kudocard/demo/">Live demo</a><a class="hide-s" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/login">Log in</a><a class="pillbtn" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/activate">Link my card</a></nav></div></header>
 
 <main>
 <div class="wrap hero">
@@ -268,20 +276,40 @@ input[type=range]{width:100%;accent-color:#F03C24;height:28px;margin-bottom:18px
   <p class="sub">This is the same kind of QR code that's printed on every KudoCard, as the backup for phones without NFC.</p>
   <ol><li>Open your phone's camera (iPhone or Android)</li><li>Point it at the code, with no app needed</li><li>Tap the link and the live demo opens on your phone</li></ol></div></section>
 
+<section class="block" id="why">
+  <div class="center reveal"><div class="kicker">Why it matters</div><h2>Every review is free advertising that works 24/7.</h2>
+  <p class="sub">Before choosing a café, a plumber or a salon, people check the reviews. KudoCard makes sure your happy customers actually leave them.</p></div>
+  <div class="vgrid">
+    <div class="vcard reveal"><div class="ve">📍</div><h3>Get found on Google</h3><p>Google uses the number and quality of your reviews to decide who shows up first on Maps and search. More reviews, more visibility.</p></div>
+    <div class="vcard reveal"><div class="ve">🤝</div><h3>Win trust instantly</h3><p>A business with plenty of fresh 5-star reviews gets picked over one with a handful of old ones, before anyone even calls.</p></div>
+    <div class="vcard reveal"><div class="ve">⏱️</div><h3>Zero effort for staff</h3><p>No awkward asking, no long links, no "search for us". One tap and the customer is already on your review page.</p></div>
+    <div class="vcard reveal"><div class="ve">🔁</div><h3>One card, many jobs</h3><p>Reviews this month, Instagram followers next month, a special offer for the holidays. Change it yourself, no reprinting.</p></div>
+    <div class="vcard reveal"><div class="ve">📊</div><h3>Know what's working</h3><p>See every tap by day, card, location and phone, so you know which counter, van or branch brings results.</p></div>
+    <div class="vcard reveal"><div class="ve">💎</div><h3>Pay once, keep earning</h3><p>No batteries, no charging, no app. The card keeps working every day for years, so the value keeps adding up.</p></div>
+  </div>
+</section>
+
 <section class="block" id="calc">
-  <div class="center reveal"><div class="kicker">Estimate your growth</div><h2>What could one card do for you?</h2><p class="sub">Move the sliders to match your business.</p></div>
+  <div class="center reveal"><div class="kicker">Return on investment</div><h2>One-time cost. Lifetime value.</h2><p class="sub">Pay once for the card, and it keeps bringing in reviews and customers every day after. Move the sliders to match your business.</p>
+    <div class="cur" id="cur"><button data-c="AU" class="on">🇦🇺 A$</button><button data-c="IN">🇮🇳 ₹</button><button data-c="US">🇺🇸 US$</button></div></div>
   <div class="calc reveal">
     <div class="panel">
-      <label>Customers per day <b id="cv">80</b></label><input type="range" id="cust" min="10" max="600" step="10" value="80">
+      <label>Customers per day <b id="cv">80</b></label><input type="range" id="cust" min="5" max="600" step="5" value="80">
       <label>Customers who tap the card <b id="pv">6%</b></label><input type="range" id="pct" min="1" max="20" value="6">
       <label>Days open per month <b id="dv">26</b></label><input type="range" id="days" min="8" max="31" value="26">
+      <label>Average spend per customer <b id="sv">A$25</b></label><input type="range" id="spend" min="5" max="500" step="5" value="25">
+      <label>New customers won per 10 new reviews <b id="wv">1</b></label><input type="range" id="win" min="0" max="5" step="0.5" value="1">
+      <label>KudoCard price (paid once) <b id="kv">A$49</b></label><input type="range" id="price" min="10" max="200" step="1" value="49">
     </div>
-    <div class="panel"><div class="result">
-      <div><div class="n" id="rt">0</div><div class="l">taps per month</div></div>
-      <div><div class="n" id="rr">0</div><div class="l">new reviews per month*</div></div>
-      <div><div class="n" id="ry">0</div><div class="l">new reviews per year*</div></div>
-      <div><div class="n" id="rs">0</div><div class="l">taps per card per day</div></div></div>
-      <p class="note">*An estimate only: it assumes about half of the customers who tap go on to post a review. Real results depend on your business and on how staff present the card.</p></div>
+    <div class="panel">
+      <div class="roi-hero"><div class="l">Extra revenue in year one</div><div class="big" id="ryr">A$0</div>
+        <div class="roi-row"><span><b id="rx">0×</b> return on your card</span><span>Pays for itself in <b id="rp">0 days</b></span></div><div class="roi-life">Over 3 years: <b id="r3">A$0</b> from one card</div></div>
+      <div class="result">
+        <div><div class="n" id="rr">0</div><div class="l">new reviews per month*</div></div>
+        <div><div class="n" id="rc">0</div><div class="l">new customers per month*</div></div>
+        <div><div class="n" id="rm">A$0</div><div class="l">extra revenue per month*</div></div>
+        <div><div class="n" id="rt">0</div><div class="l">taps per month</div></div></div>
+      <p class="note">*Estimates only, not a promise. They assume about half of the customers who tap leave a review, and use your own figures for spend and for how many new customers reviews bring in. Real results depend on your business and on how staff present the card.</p></div>
   </div>
 </section>
 
@@ -319,7 +347,7 @@ input[type=range]{width:100%;accent-color:#F03C24;height:28px;margin-bottom:18px
 <div class="final reveal"><h2>Your next 5-star review is one tap away.</h2>
   <p>See it working right now, then link your own card in under two minutes.</p>
   <div class="ctas"><a class="btn primary" href="/kudocard/demo/"><span class="play" style="background:#141416;color:#fff">▶</span>Try the live demo</a><a class="btn glass" href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/activate">Link my card →</a></div>
-  <div class="guar"><span>✓ 30-day money-back guarantee</span><span>✓ Works without an app</span><span>✓ Change links anytime</span><span>✓ 🇦🇺 🇮🇳 🇺🇸 + worldwide</span></div></div>
+  <div class="guar"><span>✓ 30-day money-back guarantee</span><span>✓ Works without an app</span><span>✓ One-time cost, lifetime value</span><span>✓ Change links anytime</span><span>✓ 🇦🇺 🇮🇳 🇺🇸 + worldwide</span></div></div>
 </div>
 </main>
 <footer><div class="wrap"><span style="display:inline-flex;align-items:center;gap:12px"><span class="kc-logo" style="font-size:20px" aria-label="KudoCard"><span class="r">Kud</span><span class="o">o<svg class="up" viewBox="0 0 40 18" aria-hidden="true"><path d="M8 17a12 12 0 0 1 24 0" fill="none" stroke="#F03C24" stroke-width="3.4" stroke-linecap="round"/><path d="M2 17a18 18 0 0 1 36 0" fill="none" stroke="#F03C24" stroke-width="3.4" stroke-linecap="round"/></svg><svg class="dn" viewBox="0 0 40 18" aria-hidden="true"><path d="M8 17a12 12 0 0 1 24 0" fill="none" stroke="#F03C24" stroke-width="3.4" stroke-linecap="round"/><path d="M2 17a18 18 0 0 1 36 0" fill="none" stroke="#F03C24" stroke-width="3.4" stroke-linecap="round"/></svg></span><span class="c">Card</span><span class="d">.</span></span> © 2026 · 🇦🇺 🇮🇳 🇺🇸 · Worldwide</span><span><a href="/kudocard/demo/">Live demo</a> · <a href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/guide">Guide</a> · <a href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/activate">Link a card</a> · <a href="https://humble-goldfish-jjggww47jj9x39x5-3000.app.github.dev/login">Log in</a></span></div></footer>
@@ -343,13 +371,25 @@ input[type=range]{width:100%;accent-color:#F03C24;height:28px;margin-bottom:18px
   // Safety net: never leave content hidden (old browsers, background tabs)
   const showAll = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
   addEventListener('scroll', () => setTimeout(showAll, 900), { passive: true }); setTimeout(showAll, 1500);
-  // Growth calculator
-  const calc = () => { const c = +document.getElementById('cust').value, p = +document.getElementById('pct').value, d = +document.getElementById('days').value;
-    document.getElementById('cv').textContent = c; document.getElementById('pv').textContent = p + '%'; document.getElementById('dv').textContent = d;
-    const taps = Math.round(c * d * p / 100), rev = Math.round(taps * .5);
-    document.getElementById('rt').textContent = taps.toLocaleString(); document.getElementById('rr').textContent = rev.toLocaleString();
-    document.getElementById('ry').textContent = (rev * 12).toLocaleString(); document.getElementById('rs').textContent = (c * p / 100).toFixed(1); };
-  ['cust', 'pct', 'days'].forEach((id) => document.getElementById(id).addEventListener('input', calc)); calc();
+  // ROI calculator (A$ / ₹ / US$)
+  const CUR = { AU: { sym: 'A$', loc: 'en-AU', spend: [5, 500, 5, 25], price: [10, 200, 1, 49] },
+    IN: { sym: '₹', loc: 'en-IN', spend: [50, 20000, 50, 500], price: [300, 10000, 100, 1499] },
+    US: { sym: 'US$', loc: 'en-US', spend: [5, 500, 5, 25], price: [10, 200, 1, 39] } };
+  let cur = /-in$/i.test(navigator.language) ? 'IN' : /-(us|ca)$/i.test(navigator.language) ? 'US' : 'AU';
+  const $ = (id) => document.getElementById(id);
+  const money = (v) => CUR[cur].sym + Math.round(v).toLocaleString(CUR[cur].loc);
+  const setCur = (c) => { cur = c; const k = CUR[c];
+    [['spend', k.spend], ['price', k.price]].forEach(([id, [mn, mx, st, v]]) => { const e = $(id); e.min = mn; e.max = mx; e.step = st; e.value = v; });
+    document.querySelectorAll('#cur button').forEach((b) => b.classList.toggle('on', b.dataset.c === c)); calc(); };
+  const calc = () => { const c = +$('cust').value, p = +$('pct').value, d = +$('days').value, sp = +$('spend').value, w = +$('win').value, pr = +$('price').value;
+    $('cv').textContent = c; $('pv').textContent = p + '%'; $('dv').textContent = d; $('sv').textContent = money(sp); $('wv').textContent = w; $('kv').textContent = money(pr);
+    const taps = Math.round(c * d * p / 100), rev = Math.round(taps * .5), newc = rev * w / 10, month = newc * sp, year = month * 12;
+    $('rt').textContent = taps.toLocaleString(); $('rr').textContent = rev.toLocaleString(); $('rc').textContent = (Math.round(newc * 10) / 10).toLocaleString();
+    $('rm').textContent = money(month); $('ryr').textContent = money(year); $('r3').textContent = money(year * 3);
+    $('rx').textContent = pr ? Math.round(year / pr).toLocaleString() + '×' : '–';
+    const days = month > 0 ? Math.ceil(pr / (month / 30)) : 0; $('rp').textContent = month > 0 ? (days <= 1 ? '1 day' : days > 365 ? 'over a year' : days + ' days') : '–'; };
+  ['cust', 'pct', 'days', 'spend', 'win', 'price'].forEach((id) => $(id).addEventListener('input', calc));
+  document.querySelectorAll('#cur button').forEach((b) => b.addEventListener('click', () => setCur(b.dataset.c))); setCur(cur);
   // Link switcher animation
   const sw = document.querySelectorAll('#sw div'); let k = 0;
   setInterval(() => { sw[k].classList.remove('on'); k = (k + 1) % sw.length; sw[k].classList.add('on'); }, 1800);
